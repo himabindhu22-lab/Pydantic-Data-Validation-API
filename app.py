@@ -27,9 +27,9 @@ class StudentInput(BaseModel):
   )
   course: Literal["BSc", "BCom", "BA", "BCA"]
   marks: float = Field(ge=0, le=100)
-
+  @field_validator("name")
   @classmethod
-  def validate_name(cls,value):
+  def check_name(cls,value):
     if not fullmatch(r"[a-Za-z ]+", value):
       "Name must cantain only letters and spaces"
       )
