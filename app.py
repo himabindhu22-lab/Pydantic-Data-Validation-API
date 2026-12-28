@@ -11,7 +11,7 @@ APP = FastAPI(
 #Pydantic Validation schema
 class StudentInput(BaseModel):
   model_config = ConfigDict(
-    str_strip_whitespace=true,
+    str_strip_whitespace=True,
     extra="forbid"
   )
   name: str = Field(
