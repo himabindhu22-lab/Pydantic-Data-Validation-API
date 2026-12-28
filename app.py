@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, status
-from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from pydantic import BaseModel, Field, EmailStr, ConfigDict,field_validator
 from typing import Literal
 from re import fullmatch
 
@@ -8,13 +8,13 @@ APP = FastAPI(
   description="API with rigorous pydantic validation",
   version="1.0"
 )
-#Pydantic Validation schwma
+#Pydantic Validation schema
 class StudentInput(BaseModel):
   model_config = ConfigDict(
     str_strip_whitespace=true,
     extra="forbid"
   )
-  nmae: str = Field(
+  name: str = Field(
     min_length=2,
     max_length=50,
     description="Student full name"
