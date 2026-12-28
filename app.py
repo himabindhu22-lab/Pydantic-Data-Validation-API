@@ -30,10 +30,12 @@ class StudentInput(BaseModel):
   @field_validator("name")
   @classmethod
   def check_name(cls,value):
-    if not fullmatch(r"[a-Za-z ]+", value):
+    if not fullmatch(r"[A-Za-z ]+", value):
+      raise ValueError(
       "Name must cantain only letters and spaces"
       )
       return value
+      students = []
 
 @app.get("/")
 def home():
