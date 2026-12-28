@@ -1,0 +1,63 @@
+from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field, EmailStr, ConfigDict
+from typing import Literal
+from re import fullmatch
+
+APP = FastAPI(
+  title="Student Registration API",
+  description="API with rigorous pydantic validation",
+  version="1.0"
+)
+#Pydantic Validation schwma
+class StudentInput(BaseModel):
+  model_config = ConfigDict(
+    str_strip_whitespace=true,
+    extra="forbid"
+  )
+  nmae: str = Field(
+    min_length=2,
+    max_length=50,
+    description="Student full name"
+  )
+  age: int = Field(ge=16, le=100)
+  email: EmailStr
+  phone: str = Field(
+    pattern=r"^[6-9][0-9]{9}$",
+    description="10-digit Indian mobile number"
+  )
+  course: Literal["BSc", "BCom", "BA", "BCA"]
+  marks: float = Field(ge=0, le=100)
+
+  @classmethod
+  def validate_name(cls,value):
+    if not fullmatch(r"[a-Za-z ]+", value):
+      "Name must cantain only letters and spaces"
+      )
+      return value
+
+@app.get("/")
+def home():
+  return {"message": "Student Registration API is running"}
+  @app.post("/students", status_code=status.HTTP_201_CREATED)
+  def register_student(student: StudentInput):
+    for existing in students:
+      if existing["email"] == str(student.email):
+         raise HTTPExecption(
+           status_code=status.HTTP_409_CONFLICT,
+           detail="A student with this email is email is ready registered"
+         )
+    student_data = student.model_dump()
+    student_data["email"] = str(student.email)
+    students.append(student_data)
+
+    return {
+      "message": "student registerd successfully",
+      "students": student_data
+    }
+    @app.get("/students")
+    def get_students":
+        return {
+                "total_students": len(students),
+          "students": students
+        }
+      
